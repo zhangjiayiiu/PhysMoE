@@ -1,0 +1,41 @@
+experiment:
+  name: synthetic_smoke
+  output_dir: outputs
+  seeds: [2024]
+  device: auto
+  deterministic: true
+
+data:
+  root: data/synthetic
+  timestamp_col: timestamp
+  target_col: power
+  feature_cols: [power, irradiance, temperature, humidity, cloud_coverage]
+  train_ratio: 0.7
+  val_ratio: 0.1
+  test_ratio: 0.2
+  missing: interpolate
+  night_start_hour: 18
+  night_end_hour: 6
+  cmax_quantile: 0.99
+  cmax_group: minute_of_day
+model:
+  seq_len: 24
+  pred_len: 4
+  d_model: 8
+  router_hidden: 4
+  patch_len: 1
+  stride: 1
+  trend_kernel: 3
+  router_tau: 0.05
+  revin_affine: true
+  revin_eps: 1.0e-5
+train:
+  epochs: 1
+  batch_size: 128
+  learning_rate: 1.0e-3
+  patience: 2
+  num_workers: 0
+  lambda_cap: 0.0
+  lambda_night: 0.0
+evaluation:
+  save_predictions: true

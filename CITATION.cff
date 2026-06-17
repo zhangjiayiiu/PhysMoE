@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the PhysMoE paper.
+title: 'PhysMoE: Physics-guided Dynamic Mixture-of-Experts for PV Forecasting under Meteorological Mutations'
+type: software
+version: 1.0.0
+date-released: 2026-06-17
+repository-code: https://github.com/zhangjiayiiu/PhysMoE
+authors:
+- family-names: Zhang
+  given-names: Jiayi
